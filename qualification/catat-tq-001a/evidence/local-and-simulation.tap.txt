@@ -1,0 +1,169 @@
+CATAT-TQ-001A local and simulated evidence
+Baseline: d411c64ae973ba5c668495b19ada0edcedd93a63
+Harness commit: 44242673f834fcde563e8c2b9014b3d3e69ce809
+Timestamp UTC: 2026-12-13T12:39:58Z
+Runtime: Node v24.22.3
+Fixture: catat-tq-001a-v1
+74b0dd0d9a577b46d4255fc1d125c6b8e864397a6b20386074048876fd927d82  Fixtures.js
+Command: node --test --test-reporter=tap qualification.test.cjs
+Targets: node-local, node-vm-simulation. Live/deployment: NOT RUN.
+
+TAP version 13
+# Subtest: LOCAL NUM-Q01 exact-sum
+ok 1 - LOCAL NUM-Q01 exact-sum
+  ---
+  duration_ms: 2.677644
+  type: 'test'
+  ...
+# {"expected":"300000","actual":"300000"}
+# Subtest: LOCAL NUM-Q02 one-microgram
+ok 2 - LOCAL NUM-Q02 one-microgram
+  ---
+  duration_ms: 0.296232
+  type: 'test'
+  ...
+# {"expected":"1","actual":"1"}
+# Subtest: LOCAL NUM-Q02 six-decimal-parity
+ok 3 - LOCAL NUM-Q02 six-decimal-parity
+  ---
+  duration_ms: 0.770808
+  type: 'test'
+  ...
+# {"expected":["12345","12345"],"actual":["12345","12345"]}
+# Subtest: LOCAL NUM-Q02 invalid-weights
+ok 4 - LOCAL NUM-Q02 invalid-weights
+  ---
+  duration_ms: 2.726384
+  type: 'test'
+  ...
+# {"expected":["INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT"],"actual":["INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT","INVALID_WEIGHT"]}
+# Subtest: LOCAL NUM-Q02 invalid-canonical-integers
+ok 5 - LOCAL NUM-Q02 invalid-canonical-integers
+  ---
+  duration_ms: 0.574351
+  type: 'test'
+  ...
+# {"expected":["INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER"],"actual":["INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER","INVALID_INTEGER"]}
+# Subtest: LOCAL NUM-Q01 numeric-boundaries
+ok 6 - LOCAL NUM-Q01 numeric-boundaries
+  ---
+  duration_ms: 0.331804
+  type: 'test'
+  ...
+# {"expected":["999999999999999","INVALID_INTEGER","999999999999999999999999999999","INVALID_INTEGER"],"actual":["999999999999999","INVALID_INTEGER","999999999999999999999999999999","INVALID_INTEGER"]}
+# Subtest: LOCAL NUM-Q04 large-product
+ok 7 - LOCAL NUM-Q04 large-product
+  ---
+  duration_ms: 0.225227
+  type: 'test'
+  ...
+# {"expected":"9007199254740993","actual":"9007199254740993"}
+# Subtest: LOCAL NUM-Q04 intermediate-boundary
+ok 8 - LOCAL NUM-Q04 intermediate-boundary
+  ---
+  duration_ms: 0.298238
+  type: 'test'
+  ...
+# {"expected":["10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","INVALID_INTEGER"],"actual":["10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","INVALID_INTEGER"]}
+# Subtest: LOCAL NUM-Q05 rounding-ties
+ok 9 - LOCAL NUM-Q05 rounding-ties
+  ---
+  duration_ms: 0.329016
+  type: 'test'
+  ...
+# {"expected":["3","-3","2","5"],"actual":["3","-3","2","5"]}
+# Subtest: LOCAL NUM-Q05 physical-residual
+ok 10 - LOCAL NUM-Q05 physical-residual
+  ---
+  duration_ms: 0.445871
+  type: 'test'
+  ...
+# {"expected":["2333333","2333334","2333333","0"],"actual":["2333333","2333334","2333333","0"]}
+# Subtest: LOCAL NUM-Q05 same-lot-aggregate
+ok 11 - LOCAL NUM-Q05 same-lot-aggregate
+  ---
+  duration_ms: 0.163708
+  type: 'test'
+  ...
+# {"expected":"4666667","actual":"4666667"}
+# Subtest: LOCAL NUM-Q05 digital-mwa-and-depletion
+ok 12 - LOCAL NUM-Q05 digital-mwa-and-depletion
+  ---
+  duration_ms: 0.222424
+  type: 'test'
+  ...
+# {"expected":["4200000","6300000"],"actual":["4200000","6300000"]}
+# Subtest: LOCAL AQ-06 API-Q03 NUM-Q03 wita-cutover
+ok 13 - LOCAL AQ-06 API-Q03 NUM-Q03 wita-cutover
+  ---
+  duration_ms: 1.136711
+  type: 'test'
+  ...
+# {"expected":["2026-12-13","2026-12-12","INVALID_TIMESTAMP"],"actual":["2026-12-13","2026-12-12","INVALID_TIMESTAMP"]}
+# Subtest: LOCAL AQ-06 API-Q03 NUM-Q03 canonical-json
+ok 14 - LOCAL AQ-06 API-Q03 NUM-Q03 canonical-json
+  ---
+  duration_ms: 0.286401
+  type: 'test'
+  ...
+# {"expected":["9007199254740993","1","-4",null,"0","2026-12-13","2026-12-12T16:30:00.000Z","=1+1","0007"],"actual":["9007199254740993","1","-4",null,"0","2026-12-13","2026-12-12T16:30:00.000Z","=1+1","0007"]}
+# Subtest: LOCAL NUM-Q06 effective-order-and-repeatability
+ok 15 - LOCAL NUM-Q06 effective-order-and-repeatability
+  ---
+  duration_ms: 0.732555
+  type: 'test'
+  ...
+# {"expected":[["5000000","11000000","2000000"],["5000000","11000000","2000000"],["5000000","12000000","3000000"],"DUPLICATE_ORDER"],"actual":[["5000000","11000000","2000000"],["5000000","11000000","2000000"],["5000000","12000000","3000000"],"DUPLICATE_ORDER"]}
+# Subtest: LOCAL NUM-Q05 NUM-Q06 unknown-zero-and-signed
+ok 16 - LOCAL NUM-Q05 NUM-Q06 unknown-zero-and-signed
+  ---
+  duration_ms: 0.298756
+  type: 'test'
+  ...
+# {"expected":[["5000000",null,"0"],["5000000","0","0"],["0","0",null],["5000000","12000000",null],["0","0","-4000000"]],"actual":[["5000000",null,"0"],["5000000","0","0"],["0","0",null],["5000000","12000000",null],["0","0","-4000000"]]}
+# Subtest: LOCAL AUTH-Q12 static entry points, private manifest and browser source
+ok 17 - LOCAL AUTH-Q12 static entry points, private manifest and browser source
+  ---
+  duration_ms: 1.551258
+  type: 'test'
+  ...
+# expected five entries, MYSELF/V8, no browser persistence or explicit logs; actual matched source checks
+# Subtest: SIM AQ-01 AUTH-Q01 AUTH-Q03 AUTH-Q04 caller only
+ok 18 - SIM AQ-01 AUTH-Q01 AUTH-Q03 AUTH-Q04 caller only
+  ---
+  duration_ms: 6.941994
+  type: 'test'
+  ...
+# Subtest: SIM AQ-04 AUTH-Q05 AUTH-Q06 AUTH-Q07 AUTH-Q08 AUTH-Q12 verify session lifecycle
+ok 19 - SIM AQ-04 AUTH-Q05 AUTH-Q06 AUTH-Q07 AUTH-Q08 AUTH-Q12 verify session lifecycle
+  ---
+  duration_ms: 10.748594
+  type: 'test'
+  ...
+# Subtest: SIM AQ-10 AUTH-Q13 API-Q01 reject unknown dispatch and target before Google I/O
+ok 20 - SIM AQ-10 AUTH-Q13 API-Q01 reject unknown dispatch and target before Google I/O
+  ---
+  duration_ms: 2.717311
+  type: 'test'
+  ...
+# Subtest: SIM AQ-06 API-Q03 NUM-Q03 verify update encoding, read types and scratch marker
+ok 21 - SIM AQ-06 API-Q03 NUM-Q03 verify update encoding, read types and scratch marker
+  ---
+  duration_ms: 4.342163
+  type: 'test'
+  ...
+# Subtest: SIM NUM-Q01 NUM-Q02 NUM-Q04 NUM-Q05 NUM-Q06 hosted entry returns same portable vector outputs
+ok 22 - SIM NUM-Q01 NUM-Q02 NUM-Q04 NUM-Q05 NUM-Q06 hosted entry returns same portable vector outputs
+  ---
+  duration_ms: 6.501246
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 186.301489
