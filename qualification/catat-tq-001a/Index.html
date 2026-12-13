@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CATAT-TQ-001A</title>
+<main>
+  <h1>CATAT-TQ-001A</h1>
+  <p>Qualification dengan fixture sintetis.</p>
+  <button id="context">Periksa akses</button>
+  <button id="open">Buka sesi</button>
+  <button id="echo">Echo</button>
+  <button id="numeric">Uji V8</button>
+  <button id="sheet">Uji Spreadsheet</button>
+  <button id="denials">Uji penolakan RPC</button>
+  <button id="close">Cabut sesi</button>
+  <pre id="result" role="status" aria-live="polite"></pre>
+</main>
+<script>
+  (() => {
+    let token = null;
+    let epoch = 0;
+    let busy = false;
+    const instance = 'catat-tq-001a-scratch';
+    const sample = ['9007199254740993', '1', '-4', null, '0', '2026-12-13',
+      '2026-12-12T16:30:00.000Z', '=1+1', '0007'];
+    const output = document.getElementById('result');
+    function call(method, ...args) {
+      return new Promise((resolve, reject) => {
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(() => reject())[method](...args);
+      });
+    }
+    function dispatch(operation, payload = {}, sessionToken = token, target = instance) {
+      return call('dispatch', { api_version: '1.0.0', request_id: crypto.randomUUID(),
+        operation, payload, session_token: sessionToken, database_instance_id: target });
+    }
+    const actions = {
+      context: () => call('getSessionContext'),
+      open: async () => {
+        if (token) return { status: 'SESSION_ALREADY_OPEN' };
+        const opened = await call('openSession');
+        if (opened.status === 'OK') {
+          token = opened.data.session_token;
+          return { status: 'OK', session: 'OPEN' };
+        }
+        return opened;
+      },
+      echo: () => dispatch('echo'),
+      numeric: () => dispatch('numeric.probe'),
+      sheet: async () => {
+        const received = await dispatch('fixture.roundTrip', { values: sample });
+        if (received.status === 'OK') {
+          return { ...received, clientMatch: JSON.stringify(received.data.values) === JSON.stringify(sample) };
+        }
+        return received;
+      },
+      denials: async () => {
+        const forged = await dispatch('echo', {}, '0'.repeat(64));
+        const unknown = await dispatch('internal');
+        const foreignTarget = await dispatch('echo', {}, token, 'synthetic-foreign-alias');
+        let privateHelper = 'UNEXPECTEDLY_CALLABLE';
+        try {
+          await call('fixtureRoundTrip_');
+        } catch (_) {
+          privateHelper = 'UNAVAILABLE_VIA_RPC';
+        }
+        return { forged, unknown, foreignTarget, privateHelper };
+      },
+      close: async () => {
+        const current = token;
+        token = null;
+        epoch++;
+        output.textContent = '';
+        if (!current) return { status: 'NO_LOCAL_SESSION' };
+        const closed = await call('closeSession', current);
+        if (closed.status !== 'OK') return { status: 'REVOCATION_UNCONFIRMED' };
+        return { revoked: true, reuse: await dispatch('echo', {}, current) };
+      },
+    };
+    for (const [name, action] of Object.entries(actions)) {
+      document.getElementById(name).onclick = async () => {
+        if (busy) return;
+        busy = true;
+        const expected = name === 'close' ? epoch + 1 : epoch;
+        try {
+          const response = await action();
+          if (epoch === expected) output.textContent = JSON.stringify(response, null, 2);
+        } catch (_) {
+          if (epoch === expected) {
+            output.textContent = name === 'close' ? 'REVOCATION_UNCONFIRMED' : 'TRANSPORT_UNCONFIRMED';
+          }
+        } finally {
+          busy = false;
+        }
+      };
+    }
+  })();
+</script>
+</html>
