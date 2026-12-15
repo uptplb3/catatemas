@@ -35,3 +35,10 @@ Historical next action at DOC-001: verify Codex access and preflight; now supers
 | Production | NOT READY; application implementation NOT STARTED |
 
 [Sync report](../../qualification/catat-tq-001a/evidence/SYNC-REPORT.md), [regression TAP](../../qualification/catat-tq-001a/evidence/parser-regression-2026-12-15.tap.txt), [historical Codex evidence](../../qualification/catat-tq-001a/evidence/REPORT.md). Source baseline and historical evidence unchanged. Review branch only; main remains d411c64a. Earlier notes about unverified Codex access are superseded by preflight report, not GAS access. Next minimum action: autonomous read-only existing GAS readiness check, then controlled owner-only admission/native RPC/V8 probe; no scratch fixture write before trusted caller, target and effective permission checks. Preserve all technical gaps; no TQ-03/04 before review.
+
+## 2026-12-15 WITA — Hosted Read-Only & Native RPC checkpoint
+
+- Editor GAS V8 mengembalikan `getSessionContext=OK` dan semua **16/16** vektor sesuai fixture. Ini bukti eksekusi editor.
+- Baca marker `fixture!A1` dari Advanced Sheets runtime menghasilkan `AUTHORIZATION_OR_ACCESS_DENIED`; akses efektif principal ke luar scratch belum terbukti. Tidak ada OAuth tambahan.
+- Diagnostik sementara dihapus, source **5/5** cocok dengan baseline setelah satu newline akhir, serta kedua flag terverifikasi `false` setelah reload. Private versioned deployment dan Native RPC tetap NOT RUN.
+- Checkpoint supersedes status GAS runtime NOT RUN dari catatan sebelumnya. TQ-01/02 tetap BLOCKED untuk penutupan, 0/59 Q ditutup, tujuh gate OPEN. [Laporan Hosted Read-Only & Native RPC](../../qualification/catat-tq-001a/evidence/HOSTED-READ-ONLY-REPORT.md)

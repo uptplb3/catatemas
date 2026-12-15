@@ -56,3 +56,14 @@ Additional operational limitations: Codex repo access reported verified in prefl
 | TQR-07 | OPEN | Private helper failure could be bad args/transport, not proof of native RPC access denial |
 
 Scratch connector metadata and A1 match do not close GAP-01/02/04 or AUTH-Q13. No actual data inventory or release proof. Keep all seven gates OPEN. Source reference verification claim and pending guard key/session-tab clarifications recorded in [sync report](../../qualification/catat-tq-001a/evidence/SYNC-REPORT.md); no schema or design change.
+
+## Hosted read-only checkpoint — 2026-12-15 WITA
+
+| Risk | Actual evidence and remaining condition |
+|---|---|
+| R01 / API-AUD-02 / TQR-01 | Editor active caller passed owner guard. Scratch binding confirmed via project properties and connector; the Advanced Sheets GAS marker read returned `AUTHORIZATION_OR_ACCESS_DENIED`. Ack for broader OAuth not requested. Effective ACL denial on an approved synthetic comparator and native owner/negative admission remain OPEN. |
+| R07 / DB-AUD-08 / TQR-06 | 16/16 patched fixture vectors matched on actual GAS V8; parser/compiler and numeric execution demonstrated for this fixture. Native RPC and Sheets end-to-end type retention remain OPEN. |
+| TQR-05 / TQR-07 | No live Advanced Sheets success, session scenario, or specific native helper denial was demonstrated. The failed service read is evidence of the remaining blocker. |
+| Stage B | Deployment and Native RPC NOT RUN; both flags stayed false; temporary diagnostic removed and 5/5 baseline files verified. |
+
+Prior review dispositions remain as historical evidence. All seven gates remain OPEN. [Laporan Hosted Read-Only & Native RPC](../../qualification/catat-tq-001a/evidence/HOSTED-READ-ONLY-REPORT.md)

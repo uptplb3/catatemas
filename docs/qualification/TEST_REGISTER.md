@@ -80,13 +80,13 @@
 
 DB acceptance total 205. Preserve exact source scenarios, expected results, and crosswalks in [DB-SPEC](../specifications/CATAT-DB-SPEC-001.md) and [API-SPEC](../specifications/CATAT-API-SPEC-001.md). No replacement or deletion of IDs. Counts overlap.
 
-## Packet summary
-- TQ-01: 0/16 executed.
-- TQ-02: 0/8 executed.
-- TQ-03: 0/7 executed.
-- TQ-04: 0/14 executed.
-- TQ-05: 0/12 executed.
-- TQ-06: 0/2 executed.
+## Packet summary — Q IDs closed
+- TQ-01: 0/16 closed.
+- TQ-02: 0/8 closed.
+- TQ-03: 0/7 closed.
+- TQ-04: 0/14 closed.
+- TQ-05: 0/12 closed.
+- TQ-06: 0/2 closed.
 
 ## Gate status
 | Gate | Status | Required proof |
@@ -108,3 +108,17 @@ Original mapping and expected evidence unchanged. All 24 TQ-01/02 Q IDs remain B
 - Original Node 24.22.3: 22/22 PASS (17 local, 5 simulation), [per-Q report](../../qualification/catat-tq-001a/evidence/REPORT.md).
 - Patched Node 22.16.0: 22/22 PASS (17 local, 5 simulation), [raw TAP](../../qualification/catat-tq-001a/evidence/parser-regression-2026-12-15.tap.txt), [hashes and limitations](../../qualification/catat-tq-001a/evidence/SYNC-REPORT.md).
 - TQ-01 scratch marker and file permission metadata verified through connector; GAS trusted caller, ACL denial, actual session/native RPC and private helper evidence pending. TQ-02 constructor/ops, RPC and literal Sheets round-trip pending. No simulation counts as hosted PASS. No AC or gate closed.
+
+## Evidence overlay — hosted editor, 2026-12-15 WITA
+
+Supersedes only the earlier statement that GAS runtime was NOT RUN. Original rows retain their closure status.
+
+| Q IDs | Actual live-editor evidence | Closure |
+|---|---|---|
+| AQ-01, AUTH-Q01 | Trusted editor caller passed owner guard and `getSessionContext=OK`. | BLOCKED; Native RPC owner and negative matrix pending. |
+| AQ-10, AUTH-Q13 | GAS Advanced Sheets marker read returned `AUTHORIZATION_OR_ACCESS_DENIED`; comparator not available for an authorized effective-permission test. | BLOCKED. |
+| NUM-Q01, NUM-Q02, NUM-Q04, NUM-Q05, NUM-Q06 | Exact arithmetic, parser, rounding and deterministic-replay fixture vectors ran on GAS V8. | Individual vectors matched; Q closure remains BLOCKED pending Technical Review and residual source coverage where applicable. |
+| AQ-06, API-Q03, NUM-Q03 | JSON and WITA editor vectors matched. | BLOCKED; actual browser/RPC/Sheets serialization NOT RUN. |
+| Other TQ-01 IDs | Native RPC, lifecycle, isolation through webapp, and provider-specific helper denial NOT RUN. | BLOCKED. |
+
+Stage B deployment not run. No additional OAuth, resource, or Sheets write. Both properties remained false and the temporary diagnostic was removed. 0/59 closed, 24 BLOCKED, 35 NOT RUN, all seven gates OPEN. [Laporan Hosted Read-Only & Native RPC](../../qualification/catat-tq-001a/evidence/HOSTED-READ-ONLY-REPORT.md)
