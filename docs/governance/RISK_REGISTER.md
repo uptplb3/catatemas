@@ -67,3 +67,7 @@ Scratch connector metadata and A1 match do not close GAP-01/02/04 or AUTH-Q13. N
 | Stage B | Deployment and Native RPC NOT RUN; both flags stayed false; temporary diagnostic removed and 5/5 baseline files verified. |
 
 Prior review dispositions remain as historical evidence. All seven gates remain OPEN. [Laporan Hosted Read-Only & Native RPC](../../qualification/catat-tq-001a/evidence/HOSTED-READ-ONLY-REPORT.md)
+
+## Boundary checkpoint — 2026-12-15 WITA
+
+**TQR-01 / API-AUD-02 tetap OPEN.** Principal existing terbukti memiliki akses owner ke satu Spreadsheet dari kategori operasional berdasarkan metadata. Scope Spreadsheet baseline akan mencakup file yang dapat diakses principal. Tidak ada grant tambahan, perubahan ACL, atau deployment. Pembanding efektif yang sintetis dan diotorisasi belum tersedia. [Principal Boundary Report](../../qualification/catat-tq-001a/evidence/PRINCIPAL-BOUNDARY-REPORT.md)

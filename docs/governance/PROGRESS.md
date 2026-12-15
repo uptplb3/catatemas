@@ -42,3 +42,7 @@ Historical next action at DOC-001: verify Codex access and preflight; now supers
 - Baca marker `fixture!A1` dari Advanced Sheets runtime menghasilkan `AUTHORIZATION_OR_ACCESS_DENIED`; akses efektif principal ke luar scratch belum terbukti. Tidak ada OAuth tambahan.
 - Diagnostik sementara dihapus, source **5/5** cocok dengan baseline setelah satu newline akhir, serta kedua flag terverifikasi `false` setelah reload. Private versioned deployment dan Native RPC tetap NOT RUN.
 - Checkpoint supersedes status GAS runtime NOT RUN dari catatan sebelumnya. TQ-01/02 tetap BLOCKED untuk penutupan, 0/59 Q ditutup, tujuh gate OPEN. [Laporan Hosted Read-Only & Native RPC](../../qualification/catat-tq-001a/evidence/HOSTED-READ-ONLY-REPORT.md)
+
+## 2026-12-15 WITA — Existing Principal Boundary Verification
+
+Verdict **NOT ISOLATED**. Inventaris metadata-only menemukan lima Spreadsheet milik principal, termasuk satu scratch, satu file operasional non-fixture dan tiga belum terklasifikasi. Identitas Drive, Cloud Desktop dan owner cocok dengan bukti active/effective GAS checkpoint OAuth. Consent Spreadsheet dan deployment tetap tertahan. Kedua flag tetap `false` dan ketujuh gate tetap OPEN. [Principal Boundary Report](../../qualification/catat-tq-001a/evidence/PRINCIPAL-BOUNDARY-REPORT.md)
