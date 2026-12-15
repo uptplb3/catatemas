@@ -17,3 +17,7 @@ Personal gold portfolio management — single owner, multi-device. Target: Googl
 [Current R06-R03](references/frontend/CatatEmasku_UX_Prototype_R06_R03.html) and [legacy R06](references/legacy/CatatEmasku_MomenEmas_R06.html) are unchanged historical prototype references, not deployable code. They contain illustrative demo records and legacy demo authentication; never treat them as user holdings or production credentials. Do not deploy or migrate them.
 
 Next: read-only execution preflight for TQ-01/02, then separately authorized qualification in isolated fixture environment. No real data or remote resource creation without explicit authorization.
+
+## Review branch checkpoint — 2026-12-15 WITA
+
+On review/catat-tq-001a: execution preflight accepted; original Codex 22/22 local/simulation PASS; TQR-06 BigInt literal fix applied and independent 22/22 regression PASS; scratch marker/ACL metadata verified by connector. [Synchronization report](qualification/catat-tq-001a/evidence/SYNC-REPORT.md) is current evidence and supersedes stale preflight instructions above. No GAS live evidence, no Q closed, 7 gates OPEN; main unchanged. Next: verify existing GAS source/properties/authorized principal and test owner-only native RPC and V8 without writes. No production implementation or release.

@@ -15,17 +15,17 @@ const TqNumeric = (() => {
       throw new Error('INVALID_WEIGHT');
     }
     const [whole, fraction = ''] = text.split(/[.,]/);
-    const result = integer(whole, 9) * 1000000n + BigInt(fraction.padEnd(6, '0'));
-    if (result === 0n) throw new Error('INVALID_WEIGHT');
+    const result = integer(whole, 9) * BigInt("1000000") + BigInt(fraction.padEnd(6, '0'));
+    if (result === BigInt("0")) throw new Error('INVALID_WEIGHT');
     return result;
   }
 
   function halfUp(numerator, denominator) {
-    if (denominator <= 0n) throw new Error('INVALID_DIVISOR');
-    const magnitude = numerator < 0n ? -numerator : numerator;
+    if (denominator <= BigInt("0")) throw new Error('INVALID_DIVISOR');
+    const magnitude = numerator < BigInt("0") ? -numerator : numerator;
     const quotient = magnitude / denominator;
-    const rounded = quotient + (2n * (magnitude % denominator) >= denominator ? 1n : 0n);
-    return numerator < 0n ? -rounded : rounded;
+    const rounded = quotient + (BigInt("2") * (magnitude % denominator) >= denominator ? BigInt("1") : BigInt("0"));
+    return numerator < BigInt("0") ? -rounded : rounded;
   }
 
   function product(left, right) {
@@ -35,7 +35,7 @@ const TqNumeric = (() => {
   }
 
   function allocate(cost, held, sold) {
-    if (held <= 0n || sold <= 0n || sold > held) throw new Error('INVALID_QUANTITY');
+    if (held <= BigInt("0") || sold <= BigInt("0") || sold > held) throw new Error('INVALID_QUANTITY');
     if (cost === null || sold === held) return cost;
     return halfUp(product(cost, sold), held);
   }
@@ -50,9 +50,9 @@ const TqNumeric = (() => {
   }
 
   function replayFixture(events) {
-    let weight = 0n;
-    let cost = 0n;
-    let realized = 0n;
+    let weight = BigInt("0");
+    let cost = BigInt("0");
+    let realized = BigInt("0");
     let previousKey = '';
     const ordered = [...events].sort((a, b) =>
       a.date === b.date ? a.order - b.order : a.date < b.date ? -1 : 1);
@@ -69,7 +69,7 @@ const TqNumeric = (() => {
       } else if (event.kind === 'SELL' && amount !== null) {
         const allocated = allocate(cost, weight, quantity);
         weight -= quantity;
-        cost = weight === 0n ? 0n : cost === null ? null : cost - allocated;
+        cost = weight === BigInt("0") ? BigInt("0") : cost === null ? null : cost - allocated;
         realized = realized === null || allocated === null ? null : realized + amount - allocated;
       } else {
         throw new Error('INVALID_FIXTURE_EVENT');

@@ -25,24 +25,24 @@ const TqFixtures = (() => {
     ], n => [String(n.integer('9'.repeat(15), 15)), reject(() => n.integer('9'.repeat(16), 15)),
       String(n.integer('9'.repeat(30), 30)), reject(() => n.integer('9'.repeat(31), 30))])],
     ['large-product', 'NUM-Q04', operator('9007199254740993',
-      n => String(n.product(3n, 3002399751580331n)))],
+      n => String(n.product(BigInt("3"), BigInt("3002399751580331"))))],
     ['intermediate-boundary', 'NUM-Q04', operator(['1' + '0'.repeat(127), 'INVALID_INTEGER'],
-      n => [String(n.product(10n ** 63n, 10n ** 64n)), reject(() => n.product(10n ** 64n, 10n ** 64n))])],
+      n => [String(n.product(BigInt("10") ** BigInt("63"), BigInt("10") ** BigInt("64"))), reject(() => n.product(BigInt("10") ** BigInt("64"), BigInt("10") ** BigInt("64")))])],
     ['rounding-ties', 'NUM-Q05', operator(['3', '-3', '2', '5'],
-      n => [n.halfUp(5n, 2n), n.halfUp(-5n, 2n), n.halfUp(24n, 10n), n.halfUp(48n, 10n)].map(String))],
+      n => [n.halfUp(BigInt("5"), BigInt("2")), n.halfUp(-BigInt("5"), BigInt("2")), n.halfUp(BigInt("24"), BigInt("10")), n.halfUp(BigInt("48"), BigInt("10"))].map(String))],
     ['physical-residual', 'NUM-Q05', operator(['2333333', '2333334', '2333333', '0'], n => {
-      let cost = 7000000n;
-      const allocations = [3n, 2n, 1n].map(held => {
-        const value = n.allocate(cost, held, 1n);
+      let cost = BigInt("7000000");
+      const allocations = [BigInt("3"), BigInt("2"), BigInt("1")].map(held => {
+        const value = n.allocate(cost, held, BigInt("1"));
         cost -= value;
         return String(value);
       });
       return [...allocations, String(cost)];
     })],
-    ['same-lot-aggregate', 'NUM-Q05', operator('4666667', n => String(n.allocate(7000000n, 3n, 2n)))],
+    ['same-lot-aggregate', 'NUM-Q05', operator('4666667', n => String(n.allocate(BigInt("7000000"), BigInt("3"), BigInt("2"))))],
     ['digital-mwa-and-depletion', 'NUM-Q05', operator(['4200000', '6300000'],
-      n => [n.allocate(10500000n, 5000000n, 2000000n),
-        n.allocate(6300000n, 3000000n, 3000000n)].map(String))],
+      n => [n.allocate(BigInt("10500000"), BigInt("5000000"), BigInt("2000000")),
+        n.allocate(BigInt("6300000"), BigInt("3000000"), BigInt("3000000"))].map(String))],
     ['wita-cutover', 'AQ-06 API-Q03 NUM-Q03', operator(['2026-12-13', '2026-12-12', 'INVALID_TIMESTAMP'],
       n => [n.businessDate(wire[6]), n.businessDate('2026-12-12T15:59:59.999Z'),
         reject(() => n.businessDate('2026-02-30T12:00:00.000Z'))])],

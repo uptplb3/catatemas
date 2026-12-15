@@ -1,6 +1,6 @@
 # Risk and evidence register
 
-All unresolved; no qualification executed. Source severity and IDs retained. References: [BASE](../baseline/CATAT-BASE-001.md), [DB-SPEC](../specifications/CATAT-DB-SPEC-001.md) §12, [API-SPEC](../specifications/CATAT-API-SPEC-001.md) §§5–10. These indexes do not replace full F01–14, FIND, UX-F, DBF and DB-AUD histories.
+All unresolved at gate level; local/simulation qualification and regression executed, hosted NOT RUN. Source severity and IDs retained. References: [BASE](../baseline/CATAT-BASE-001.md), [DB-SPEC](../specifications/CATAT-DB-SPEC-001.md) §12, [API-SPEC](../specifications/CATAT-API-SPEC-001.md) §§5–10. These indexes do not replace full F01–14, FIND, UX-F, DBF and DB-AUD histories.
 
 | ID | Severity | Risk | Required evidence / mitigation |
 |---|---|---|---|
@@ -38,4 +38,21 @@ All unresolved; no qualification executed. Source severity and IDs retained. Ref
 | GAP-08 | Mixed unknown policy selected; test evidence pending |
 | GAP-09 | Performance/usability/quotas pending |
 
-Additional operational limitations: Codex access not tested; no separately recovered UXP standalone; domain deferred. The 404 connection issue was resolved for ChatGPT; do not equate it to runtime access. Critical failures block dependent work. All gates remain OPEN; no auto-close or timeout-based barrier release.
+Additional operational limitations: Codex repo access reported verified in preflight; GAS access not tested; no separately recovered UXP standalone; domain deferred. The 404 connection issue was resolved for ChatGPT; do not equate it to runtime access. Critical failures block dependent work. All gates remain OPEN; no auto-close or timeout-based barrier release.
+
+## Review findings — 2026-12-15 WITA
+
+| ID | Severity / status | Required action |
+|---|---|---|
+| API-AUD-02 | OPEN | Verify effective provider isolation; separate IDs insufficient |
+| API-AUD-03 | OPEN | Revoke lost response/late session write; fail closed, TQ-04/05 |
+| API-AUD-04 | OPEN | Raw RPC errors, receipt/cursor and resource defaults need proof |
+| TQR-01 | High OPEN | Broad Sheets OAuth scope; isolated principal and ACL denial evidence |
+| TQR-02 | High OPEN | Busy UI suppresses logout during RPC; race and late response not covered |
+| TQR-03 | OPEN | Physical/reallocation and full ledger replay not covered by narrow digital fixture |
+| TQR-04 | OPEN | Decimal/rational price coverage incomplete |
+| TQR-05 | OPEN | Live Sheets/Lock/Properties behavior unproved |
+| TQR-06 | High LOCAL FIX VERIFIED | 47 BigInt literal replacements, independent 22/22 regression; live GAS parser/runtime remains OPEN |
+| TQR-07 | OPEN | Private helper failure could be bad args/transport, not proof of native RPC access denial |
+
+Scratch connector metadata and A1 match do not close GAP-01/02/04 or AUTH-Q13. No actual data inventory or release proof. Keep all seven gates OPEN. Source reference verification claim and pending guard key/session-tab clarifications recorded in [sync report](../../qualification/catat-tq-001a/evidence/SYNC-REPORT.md); no schema or design change.
